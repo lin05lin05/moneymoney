@@ -1,9 +1,10 @@
 // 家教排課小錢包 Service Worker
 // 每次更新 App 後，把版本號 +1，使用者下次打開就會拿到新版
-const CACHE = 'tutor-wallet-v5';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'tutor-wallet-v7';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './maskable-512.png'];
 
 self.addEventListener('install', e => {
+  // 新版一裝好就立刻接手，不用等所有分頁關掉
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
@@ -16,7 +17,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   // 頁面：先試網路（拿最新版），沒網路時用快取
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; })
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; })
       .catch(() => caches.match('./index.html')));
     return;
   }
