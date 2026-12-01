@@ -1,6 +1,6 @@
 // 家教排課小錢包 Service Worker
 // 每次更新 App 後，把版本號 +1，使用者下次打開就會拿到新版
-const CACHE = 'tutor-wallet-v4';
+const CACHE = 'tutor-wallet-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
